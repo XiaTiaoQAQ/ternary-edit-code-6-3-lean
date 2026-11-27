@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.log
+*.aux
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+.DS_Store
+/tmp/
+work/
+build/

@@ -1,0 +1,39 @@
+name: Verify Witness, Kernel Core & C++ Search Tools
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4.14.0 via elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Lean toolchain version
+        run: lean --version
+
+      - name: Verify 35-word witness (Python DP + Lean pure-kernel decide)
+        run: |
+          python3 research.py verify --lean "$(which lean)"
+
+      - name: Replay pure-kernel Lean core (lengths 4, 5 & fixed-12 optimality)
+        run: |
+          python3 formal/verify.py --scope core --workers 4 --work-dir /tmp/ci-lean-core
+
+      - name: Compile all independent C++17 upper-bound verifiers
+        run: |
+          mkdir -p /tmp/ci-cpp
+          for src in suffixes check_catalog prefix cells columns row_edges row_triangles; do
+            g++ -std=c++17 -O3 -Wall -Wextra "search/${src}.cpp" -o "/tmp/ci-cpp/${src}"
+          done
+          /tmp/ci-cpp/suffixes 16 count

@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,booktabs,array,graphicx,enumitem,fancyhdr,xurl,hyperref,xcolor}
+\IfFontExistsTF{Songti SC}{
+  \setCJKmainfont[BoldFont={Heiti SC}]{Songti SC}
+  \setCJKsansfont{Heiti SC}
+}{
+  \setCJKmainfont[BoldFont={FandolSong-Bold.otf}]{FandolSong-Regular.otf}
+  \setCJKsansfont{FandolHei-Regular.otf}
+}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Menlo}{\setmonofont[Scale=0.92]{Menlo}}{\setmonofont{Latin Modern Mono}}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{linkblue}{HTML}{0F4C81}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=navy,
+  pdftitle={长度六的三元单编辑纠错码：最优码本大小的形式化与计算证明},
+  pdfauthor={王逸凡 (XiaTiaoQAQ)},
+  pdfsubject={E_3(6,3)=35 的 Lean 4 与独立计算证明}
+}
+\setlength{\parindent}{1.8em}
+\setlength{\parskip}{.32em}
+\linespread{1.15}
+\setlist{noitemsep,topsep=.3em}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\figurename}{图}
+\newcommand{\ed}{d_{\mathrm L}}
+\newcommand{\Sg}{\Sigma}
+\newcommand{\code}{\mathcal C}
+\newcommand{\heading}[1]{\vspace{.65em}\noindent{\large\sffamily\bfseries\color{navy} #1}\par\nobreak}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries\color{navy} 长度六的三元单编辑纠错码}\\[.25em]
+ {\large 最优码本大小的 Lean 形式化与计算证明}\\[.55em]
+ {\normalsize 王逸凡\footnote{GitHub 公开仓库：\href{https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean}{\texttt{XiaTiaoQAQ/ternary-edit-code-6-3-lean}}。}}\\[.25em]
+ {\small 2026 年 11 月 27 日}
+\end{center}
+
+\noindent\textbf{摘要}\quad 用 $E_3(n,3)$ 表示字母表 $\{0,1,2\}$ 上、固定长度为 $n$、最小单位代价 Levenshtein 编辑距离至少为 3 的三元码的最大码字数（插入、删除、替换各计 1）。Houghten 的经典码表与 Yeung 于 2026 年 11 月 16 日更新的公开表均给出 $35\le E_3(6,3)\le36$。本文不施加任何对称性假设，给出一个经 Lean~4.14.0 纯内核验证的 35 词码本，并通过按首符号分类穷举、Lean~4.14.0 完整最优性形式化以及三套独立 C++17 复核排除 36 词存在性，证明
+\[
+  E_3(6,3)=35 .
+\]
+按首符号缩短码字即得 $E_3(7,3)\le105$ 和 $E_3(8,3)\le315$，分别收紧了公开表中的上界 108 与 324。全部源码、Lean 证明与复现脚本已开源至 \href{https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean}{\texttt{github.com/\allowbreak XiaTiaoQAQ/\allowbreak ternary-edit-code-6-3-lean}}。
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/proof_architecture.pdf}
+  \caption{$E_3(6,3)=35$ 的完整 Lean 形式化证明架构与多路线独立交叉复核流程。}
+  \label{fig:zh-arch}
+\end{figure}
+
+\heading{1\quad 距离、冲突图与公开界推进}
+令 $\Sg=\{0,1,2\}$，插入、删除和替换各计一次编辑。记 $\Delta(u)$ 为从 $u$ 删除一个符号能得到的所有串。对于两个不同的等长词 $u,v$，
+\[
+ \ed(u,v)\le2
+ \quad\Longleftrightarrow\quad
+ d_{\rm H}(u,v)\le2\quad\text{或}\quad\Delta(u)\cap\Delta(v)\ne\varnothing .
+\]
+确实，保持长度的两次编辑只能是两次替换，或各一次插入和删除。后一种操作若改变了原词，则两个词各删去一个符号后留下同一串；反过来，经共同删余串可以用两步完成变换。
+
+在 $3^6=729$ 个顶点上，连接距离至多为 2 的不同词，得到 33,834 条无向边（顶点度数分布于 72 至 112，均值 92.82）。合法码本恰为这个冲突图 $G_6$ 的独立集。我们分别使用逐对动态规划、单次编辑接收串交集以及上述删除判据重建了冲突图，对全部 265,356 对无序词逐对核验，结果完全一致。图~\ref{fig:zh-bounds} 展示了定长三元单编辑码 $E_3(n,3)$ 在 $n=1\ldots 8$ 上的界推进情况以及五位后缀码本目录的规模分布。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/bounds_and_search.pdf}
+  \caption{(a)~定长三元单编辑码 $E_3(n,3)$ 界推进：$n=6$ 区间 35--36 闭合为精确值 35，$n=7,8$ 上界收紧至 105 与 315；(b)~五位合法后缀码本规模与各分支的 Lean/C++ 核验层级。}
+  \label{fig:zh-bounds}
+\end{figure}
+
+\heading{2\quad 一个达到 35 的无对称限制码本}
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}*{7}{>{\ttfamily}c}@{}}
+000000 & 000111 & 001012 & 002220 & 010221 & 011020 & 011101 \\
+012112 & 020022 & 021202 & 022011 & 022100 & 100202 & 101121 \\
+102010 & 110012 & 111110 & 111222 & 112021 & 112200 & 120220 \\
+121000 & 121211 & 122122 & 200021 & 201200 & 202101 & 202212 \\
+210102 & 211011 & 212120 & 220010 & 221112 & 222002 & 222221 \\
+\end{tabular}\end{center}
+构造时对全部 729 个词设布尔变量，总数取 35，未指定首词、码字对称性或初始解（OR-Tools CP-SAT 用时 37.194 秒）。Lean~4.14.0 在 \texttt{Code35.lean} 中使用纯内核 \texttt{decide}（仅依赖 \texttt{propext} 与 \texttt{Quot.sound}）核验 35 个词互异、长度均为 6，任意两词的单编辑接收集不交，并由 \texttt{three\_edits\_attained} 给出 \texttt{000000} 与 \texttt{000111} 恰需三次编辑的见证。全部 595 个无序词对的 Levenshtein 距离频数（$d=3,4,5,6$）为 $270,211,89,25$，对应的 Hamming 距离频数为 $192,218,113,72$，结构特征如图~\ref{fig:zh-code35} 所示。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/code35_analysis.pdf}
+  \caption{35 词最优码本的结构分析：(a)~595 对码字的 Levenshtein 与 Hamming 距离分布；(b)~首尾符号 $3\times 3$ 计数矩阵 $M_{ab}$；(c)~冲突图 $G_6$ 全体 729 顶点与 35 个最优码字的度数分布对比。}
+  \label{fig:zh-code35}
+\end{figure}
+
+\heading{3\quad 按首符号缩短与五位码本完备枚举}
+对任意六位码 $\code$ 和 $a\in\Sg$，令 $T_a=\{x\in\Sg^5:ax\in\code\}$，$k_a=|T_a|$。两个后缀间的编辑序列可以作用在共同首符号之后，故 $\ed(ax,ay)\le\ed(x,y)$，每个 $T_a$ 均为合法五位码。设 $|\code|=36$，则某个 $k_a\ge12$。只需排除恰好 36 个的情形，因为任意更大的码都包含一个 36 词子码。
+
+下表保留字母标号，统计各大小的全部五位码本。两套独立 C++ 程序分别按五位词的首位和中间位分组，分别使用动态规划距离与删除判据生成清单，排序后逐条比对并检查无重复，结果完全一致：
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+码字数 $k$&12&13&14&15&16\\ \midrule
+五位码本数&45,325,712&821,520&5,628&78&0\\\bottomrule
+\end{tabular}\end{center}
+由 $k=16$ 的零计数（亦已在 Lean 纯内核 \texttt{Case5.lean} 证毕），最大首类只能为 $12,13,14,15$。对所有串同时施加同一个字母置换保持距离，故可不失一般性地将最大首类记为 0。
+
+\heading{4\quad 最大首类为 13、14 或 15}
+固定五位码本 $T_0$，删除与某个 $0x$（$x\in T_0$）冲突的候选词。第一条路线（\texttt{prefix.cpp}）按首符号 1、2 划分剩余词，用冲突图着色上界剪枝并完整回溯；第二条路线（\texttt{cells.cpp}）对首尾符号格逐一求精确容量，结合反转后的尾类上界 15 穷举各格相容词集。两条路线分别检查了全部 $827{,}226$ 份候选：
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrr@{}}\toprule
+最大首类 & 已检查的 $T_0$ & 按两类补全的成功数 & 按首尾格补全的成功数\\ \midrule
+13&821,520&0&0\\14&5,628&0&0\\15&78&0&0\\\bottomrule
+\end{tabular}\end{center}
+因此，若仍存在 36 词码，三个首类必须各有 12 个词；反转所有码字保持编辑距离（Lean 的 \texttt{reverse\_separation}），故三个尾类也必须各有 12 个词。
+
+\heading{5\quad 首尾类均为 12 的三重独立计算复核}
+令 $M_{ab}$ 为以 $a$ 开头、以 $b$ 结尾的码字个数，此时每行每列之和均为 12，且每格最多含 6 个词（Lean \texttt{BalancedCell.lean}）。除 Lean 形式化证明外，我们采用三套互不依赖的计算路线排除该情形：
+\begin{enumerate}
+  \item \textbf{按计数表搜索（\texttt{cells.cpp}）：} 由五位 12 词码本的频数得到 406 张可行带标号计数表，经行列同步置换与转置由 80 张代表表覆盖。共执行 45,265,510 次 $(T_0, M)$ 组合检验（1,872,181,082 搜索结点），成功数为 0。
+  \item \textbf{按列无归约独立复核（\texttt{columns.cpp}）：} 逐一读取全部 45,325,712 个带标号 $T_0$，分 8 个连续分片（每片 5,665,714 份）直接枚举各列在首符号 1、2 间的全部分配及相容词集，成功数均为 0。
+  \item \textbf{有向图三步闭游走复核（\texttt{row\_edges.cpp}、\texttt{row\_triangles.cpp}）：} 记 $\tau$ 为字母逐位加 1 模 3 的置换。以全部 45,325,712 个五位 12 词码本为顶点，当 $0A$ 与 $1\tau(B)$ 跨类相容时连有向边 $A\to B$。若存在均衡 36 词码本，则 $A=T_0, B=\tau^{-1}(T_1), D=\tau(T_2)$ 必构成三步闭游走 $A\to B\to D\to A$（该归约已由 Lean 纯内核 \texttt{RowTriangles.lean} 证毕）。程序逐条核验全部 \textbf{146,724,338} 条有向边，闭游走总数为 \textbf{0}；同一计数器在 35 词码本各首类前 11 词的正例上检出 3 条指定起点闭游走。
+\end{enumerate}
+
+\heading{6\quad Lean 4.14.0 完整形式化、信任范围与复现}
+\texttt{formal/optimality/SixOptimum.lean} 中的主定理 \texttt{six\_edit\_distance\_optimum} 同时证明了 35 词存在性与任意合法六位码至多含 35 词，并直接推出 \texttt{seven\_edit\_upper}（$\le 105$）与 \texttt{eight\_edit\_upper}（$\le 315$）。全部 6,665 个通过编译的模块（及 10,197 个生成的 \texttt{.lean} 文件）经审计含 \textbf{0 个 \texttt{sorry}}、\textbf{0 个自定义公理}，无任何 \texttt{unsafe}/\texttt{extern}/\texttt{implemented\_by} 逃生舱。
+
+\textbf{信任边界说明：} 35 词下界、$E_3(4,3)\le 7$、$E_3(5,3)\le 15$、全部最大首类 $\ge 14$（5,628 份候选、45,900 份叶证书）及有向图三步闭游走归约均为 Lean 纯内核 \texttt{decide}；最大首类为 13（821,520 份清单完备性与补全）及 80 张均衡代表表（199,608 个初选格种子）的大型有限判定使用 Lean~4.14.0 的 \texttt{native\_decide}，因此最终定理依赖公理 \texttt{[propext, Classical.choice, Quot.sound, Lean.ofReduceBool]}，信任范围包含 Lean 原生编译器（验证脚本亦提供 \texttt{--interpreter} 模式以不加载原生动态库）。\texttt{SearchControls.lean} 额外在 Lean 中验证两套上界搜索过程均接受已知的 35 词码本作为正例。
+
+\begin{quote}\footnotesize\ttfamily
+python3 research.py verify -{}-lean lean\\
+python3 formal/verify.py -{}-workers 6\\
+python3 formal/optimality/verify.py -{}-workers 8 -{}-work-dir /tmp/ternary-optimality\\
+python3 research.py upper -{}-method both -{}-workers 8 -{}-work-dir /tmp/ternary-replay\\
+python3 search/row\_graph.py -{}-workers 4 -{}-work-dir /tmp/ternary-row-graph
+\end{quote}
+
+\textbf{AI 辅助研究说明：} 本研究的选题探索、Lean~4 形式化工程、C++ 独立复核程序与文稿整理在作者主导与独立核验下使用了 AI 编程助手（OpenAI Codex 与 Antigravity）。本稿作为可完全复现的形式化与计算证明公开发布，尚未经同行评审。
+
+\heading{参考资料}
+\noindent S.~K. Houghten, D.~Ashlock, J.~Lenarz. \emph{Construction of Optimal Edit Metric Codes}. IEEE Information Theory Workshop, 2006, pp.~259--263.\enspace\href{https://doi.org/10.1109/ITW2.2006.323799}{DOI}\enspace\href{https://www.cosc.brocku.ca/~shoughten/ternaryedit.html}{作者码表}\\
+A.~Yeung. \emph{Coding Agents for Coding Theory}. NeurIPS 2026 MATH-AI Workshop, \href{https://arxiv.org/abs/2609.39081}{arXiv:2609.39081}; \emph{Bounds on Edit-Metric Codes}, \url{https://abrahamyeung.com/edit-codes/}（2026 年 11 月 16 日更新，2026 年 11 月 27 日查阅）。
+\end{document}

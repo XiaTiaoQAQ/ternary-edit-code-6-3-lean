@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,enumitem,fancyhdr,xurl,hyperref,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\emergencystretch=1.5em
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{linkblue}{HTML}{0F4C81}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=navy,
+  citecolor=linkblue,
+  pdftitle={Exact Size of Optimal Length-6 Ternary Single-Edit-Correcting Codes},
+  pdfauthor={Yifan Wang (XiaTiaoQAQ)},
+  pdfsubject={Formal and Computational Proof of E_3(6,3) = 35}
+}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0.32em}
+\linespread{1.12}
+\setlist{noitemsep,topsep=0.3em}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\ed}{d_{\mathrm{L}}}
+\newcommand{\dhmg}{d_{\mathrm{H}}}
+\newcommand{\Sg}{\Sigma}
+\newcommand{\code}{\mathcal{C}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{navy} Exact Size of Optimal Length-6 Ternary\\[0.15em] Single-Edit-Correcting Codes}\\[0.55em]
+  {\large Yifan Wang\footnote{GitHub: \href{https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean}{\texttt{XiaTiaoQAQ/ternary-edit-code-6-3-lean}}.}}\\[0.3em]
+  {\small November 27, 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}\quad
+Let $E_q(n,d)$ denote the maximum cardinality of a fixed-length $q$-ary code of length $n$ with minimum unit-cost Levenshtein (edit) distance at least $d$, where each insertion, deletion, or substitution has cost $1$.
+In the benchmark tables of Houghten (2005--2006) and the updated tables of Yeung (November 16, 2026), the single-edit ternary entry $E_3(6,3)$ remained open in the interval $35 \le E_3(6,3) \le 36$.
+We resolve this entry without any symmetry restriction by combining an explicit $35$-word witness verified in the Lean~4.14.0 kernel with a complete formal and multi-route computational refutation of size $36$:
+\[
+  E_3(6,3) = 35.
+\]
+By first-symbol shortening, $E_3(n+1,3) \le 3 E_3(n,3)$, this immediately sharpens the public upper bounds at lengths $7$ and $8$ from $108$ and $324$ to $E_3(7,3) \le 105$ and $E_3(8,3) \le 315$.
+All formal Lean~4.14.0 proofs ($6{,}665$ checked modules; $0$ \texttt{sorry}; $0$ custom axioms), three independent C++17 upper-bound verifiers, and exact reproduction scripts are openly archived at\\
+\url{https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean}.
+
+\section{Introduction and Main Results}
+
+Error-correcting codes under the edit (Levenshtein) metric protect strings against symbol insertions, deletions, and substitutions, with applications ranging from synchronization channels to DNA data storage and barcoding~\cite{Houghten2006,Yeung2026}.
+Let $\Sg = \{0,1,2\}$. For two strings $u, v \in \Sg^\ast$, let $\ed(u,v)$ denote their unit-cost Levenshtein distance (each insertion, deletion, or substitution has cost $1$).
+For fixed word length $n \ge 1$ and minimum distance $d \ge 1$, define
+\[
+  E_3(n,d) = \max\bigl\{|\code| : \code \subseteq \Sg^n,\ \forall u,v \in \code,\ u \ne v \implies \ed(u,v) \ge d\bigr\}.
+\]
+A code with $d = 3$ corrects any single edit error, since its radius-$1$ edit balls are pairwise disjoint.
+For small lengths $n \le 5$, exact values $E_3(1,3)=1$, $E_3(2,3)=1$, $E_3(3,3)=3$, $E_3(4,3)=7$, and $E_3(5,3)=15$ were established by Houghten, Ashlock, and Lenarz~\cite{Houghten2006}.
+At $n = 6$, however, both Houghten's original table~\cite{HoughtenTable} and Abraham Yeung's updated edit-code table~\cite{YeungTable} (last updated November~16, 2026) still listed $35 \le E_3(6,3) \le 36$.
+
+\begin{theorem}\label{thm:main}
+  Every ternary single-edit-correcting code of fixed length $6$ has cardinality at most $35$, and this bound is attained:
+  \[
+    E_3(6,3) = 35.
+  \]
+\end{theorem}
+
+\begin{corollary}\label{cor:shortening}
+  For fixed-length ternary single-edit-correcting codes at lengths $7$ and $8$,
+  \[
+    E_3(7,3) \le 105 \qquad\text{and}\qquad E_3(8,3) \le 315,
+  \]
+  tightening the previously tabulated upper bounds $108$ and $324$.
+\end{corollary}
+
+Figure~\ref{fig:arch} summarizes the complete proof architecture and independent cross-verification layers, and Figure~\ref{fig:bounds} shows the tightened bounds alongside the scale of the length-$5$ prefix classification.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/proof_architecture.pdf}
+  \caption{Overall proof and cross-verification architecture establishing $E_3(6,3) = 35$, together with its corollaries $E_3(7,3)\le 105$ and $E_3(8,3)\le 315$.}
+  \label{fig:arch}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/bounds_and_search.pdf}
+  \caption{(a)~Known lower and upper bounds for $E_3(n,3)$ ($n=1,\dots,8$), highlighting the closed gap at $n=6$ and tightened upper bounds at $n=7,8$. (b)~Exact sizes of the labeled length-$5$ suffix catalogs and the corresponding formal/computational proof tiers.}
+  \label{fig:bounds}
+\end{figure}
+
+\section{Conflict Graph and Optimal 35-Word Witness}
+
+For $u \in \Sg^n$, let $\Delta(u) \subseteq \Sg^{n-1}$ be the set of strings obtained from $u$ by deleting a single symbol, and let $\dhmg(u,v)$ denote the Hamming distance.
+
+\begin{lemma}\label{lem:char}
+  For distinct equal-length words $u,v \in \Sg^n$,
+  \[
+    \ed(u,v) \le 2 \iff \dhmg(u,v) \le 2 \quad\text{or}\quad \Delta(u) \cap \Delta(v) \ne \varnothing.
+  \]
+\end{lemma}
+\begin{proof}
+  Any length-preserving sequence of at most two unit-cost edits uses either at most two substitutions (giving $\dhmg(u,v) \le 2$) or one deletion and one insertion.
+  If the deletion and insertion do not cancel, both $u$ and $v$ share a common length-$(n-1)$ subsequence in $\Delta(u) \cap \Delta(v)$.
+  Conversely, any $w \in \Delta(u) \cap \Delta(v)$ yields a two-edit path $u \to w \to v$.
+\end{proof}
+
+Defining the conflict graph $G_6$ on all $3^6 = 729$ vertices by joining distinct pairs with $\ed(u,v) \le 2$ yields exactly $33{,}834$ undirected edges (degrees range from $72$ to $112$, mean $92.82$).
+Valid codes of length $6$ with minimum edit distance $3$ are precisely the independent sets of $G_6$.
+We cross-checked every unordered pair ($\binom{729}{2} = 265{,}356$ pairs) using three independent criteria: dynamic-programming Levenshtein distance, single-edit ball intersection, and Lemma~\ref{lem:char}; all three produce the identical edge set.
+
+To obtain a completely unrestricted witness, we formulated an integer feasibility model over all $729$ Boolean variables with cardinality fixed to $35$ and zero symmetry constraints.
+OR-Tools CP-SAT (version~9.15.6755) returned the following $35$-word code in $37.194\,\mathrm{s}$ (archived in \texttt{code35.txt}, SHA-256 prefix \texttt{cfffc78bd132140c}):
+
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}*{7}{>{\ttfamily}c}@{}}
+000000 & 000111 & 001012 & 002220 & 010221 & 011020 & 011101 \\
+012112 & 020022 & 021202 & 022011 & 022100 & 100202 & 101121 \\
+102010 & 110012 & 111110 & 111222 & 112021 & 112200 & 120220 \\
+121000 & 121211 & 122122 & 200021 & 201200 & 202101 & 202212 \\
+210102 & 211011 & 212120 & 220010 & 221112 & 222002 & 222221 \\
+\end{tabular}
+\end{center}
+
+In \texttt{Code35.lean}, Lean~4.14.0 checks via pure-kernel \texttt{decide} (axioms: \texttt{propext}, \texttt{Quot.sound}) that these $35$ words over $\mathrm{Fin}\,3$ are distinct, have length $6$, and have pairwise disjoint single-edit balls (\texttt{exists\_code35}); theorem \texttt{three\_edits\_attained} exhibits \texttt{000000} and \texttt{000111} at exact distance $3$.
+Across all $\binom{35}{2} = 595$ unordered pairs, the Levenshtein distance counts for $d = 3,4,5,6$ are $270, 211, 89, 25$, while the corresponding Hamming distance counts are $192, 218, 113, 72$ (Figure~\ref{fig:code35}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/code35_analysis.pdf}
+  \caption{Structural properties of the verified $35$-word optimal code: (a)~pairwise Levenshtein vs.\ Hamming distance spectrum over all $595$ pairs; (b)~$3 \times 3$ first-vs-last symbol count matrix $M_{ab}$ (row sums $12,12,11$; column sums $12,11,12$); (c)~vertex degree distribution of all $729$ words in $G_6$ overlaid with the $35$ selected codewords.}
+  \label{fig:code35}
+\end{figure}
+
+\section{Prefix Shortening and Length-5 Classification}
+
+For any code $\code \subseteq \Sg^6$ and symbol $a \in \Sg$, let
+\[
+  T_a = \{x \in \Sg^5 : ax \in \code\}, \qquad k_a = |T_a|.
+\]
+Any edit sequence between $x,y \in \Sg^5$ applies verbatim after the common prefix $a$, so $\ed(ax,ay) \le \ed(x,y)$.
+Hence every $T_a$ is a valid length-$5$ ternary single-edit-correcting code (\texttt{separated\_tails} in Lean).
+Furthermore, if $|\code| \ge 36$, taking any $36$-word subcode suffices to reach a contradiction; thus it is enough to exclude $|\code| = 36$.
+
+Because $E_3(5,3) = 15$ (proved unconditionally in the Lean kernel in \texttt{formal/Case5.lean}, building on $E_3(4,3) \le 7$ in \texttt{formal/Case4.lean}), a hypothetical $36$-word code must satisfy $\max_a k_a \in \{12,13,14,15\}$.
+Table~\ref{tab:len5} lists the exact counts of distinct labeled valid length-$5$ codes of each size $k \ge 12$.
+Two independent C++ generators---one partitioning by the first symbol using dynamic programming, the other partitioning by the middle symbol using Lemma~\ref{lem:char}---were sorted and compared record-by-record with duplicate checking; both produced identical catalogs for every $k \in \{12,13,14,15,16\}$.
+
+\begin{table}[h]
+  \centering
+  \caption{Exact count of distinct labeled length-$5$ ternary single-edit-correcting codes of size $k$.}
+  \label{tab:len5}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Size $k$ & $12$ & $13$ & $14$ & $15$ & $16$ \\
+    \midrule
+    Labeled length-$5$ codes & $45{,}325{,}712$ & $821{,}520$ & $5{,}628$ & $78$ & $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Since uniform symbol relabeling preserves edit distance, we may assume without loss of generality that the largest prefix class is $T_0$ (this relabels the entire code without assuming symmetry of $\code$).
+
+\section{Refuting Unbalanced Profiles ($\max_a k_a \in \{13, 14, 15\}$)}
+
+Fix a candidate prefix class $T_0$ of size $k_0 \in \{13,14,15\}$, and discard all length-$6$ candidates starting with $1$ or $2$ that conflict with any word in $0T_0$.
+We eliminated all $827{,}226$ candidates ($78 + 5{,}628 + 821{,}520$) via two independent exhaustive C++ search routes:
+\begin{enumerate}
+  \item \textbf{Two-class coloring branch-and-bound (\texttt{prefix.cpp}):} splits surviving candidates into prefix classes $1$ and $2$, branches over feasible class-size pairs $(k_1,k_2)$ with $k_0+k_1+k_2=36$, and prunes via valid colorings of the conflict subgraph (each color class is a clique contributing at most $1$ word).
+  \item \textbf{Endpoint-cell capacity search (\texttt{cells.cpp}):} partitions candidates by first and last symbols, computes exact independent-set capacities for each $81$-word cell, enforces that every suffix class also has size $\le 15$ (by word reversal), and exhaustively enumerates compatible cell subsets.
+\end{enumerate}
+
+\begin{table}[h]
+  \centering
+  \caption{Exhaustive refutation of all unbalanced size-$36$ prefix profiles.}
+  \label{tab:unbal}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    Max class $k_0$ & Checked $T_0$ & Two-class nodes & Endpoint-cell nodes & Valid $36$-word extensions \\
+    \midrule
+    $15$ & $78$ & $49{,}818$ & $120{,}429$ & $0$ / $0$ \\
+    $14$ & $5{,}628$ & $3{,}582{,}746$ & $8{,}255{,}902$ & $0$ / $0$ \\
+    $13$ & $821{,}520$ & $794{,}448{,}453$ & $1{,}585{,}173{,}638$ & $0$ / $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Both routes found $0$ valid extensions across all $827{,}226$ candidates (Table~\ref{tab:unbal}).
+Since reversing every word preserves edit distance (\texttt{reverse\_separation} in Lean), any hypothetical $36$-word code must have all three prefix classes of size $12$ \emph{and} all three suffix classes of size $12$.
+
+\section{Refuting the Balanced Case ($k_a = 12$ for All Prefixes and Suffixes)}
+
+Let $M_{ab} = |\{w \in \code : w_1 = a,\ w_6 = b\}|$ for $a,b \in \Sg$.
+In the remaining case, every row sum and every column sum of the $3\times 3$ matrix $M$ equals $12$, and each fixed-endpoint cell lies in a copy of $\Sg^4$ ($81$ words, with per-cell upper bound $M_{ab} \le 6$ proved in \texttt{formal/BalancedCell.lean}).
+We refuted this balanced regime using \textbf{three} completely independent computational methods, in addition to the Lean proof of Section~\ref{sec:lean}:
+
+\begin{enumerate}
+  \item \textbf{Count-matrix cell search (\texttt{cells.cpp}):}
+  Enumerating all $3\times 3$ matrices whose rows and columns occur among valid $12$-word length-$5$ frequency profiles yields exactly $406$ labeled matrices.
+  Under simultaneous row/column symbol permutations and matrix transposition (word reversal), $80$ representative matrices cover all $406$ (verified by an independent script).
+  Evaluating all compatible $(T_0, M)$ pairs across the $45{,}325{,}712$ catalog entries performed $45{,}265{,}510$ completion checks ($1{,}872{,}181{,}082$ search nodes) and found $0$ extensions.
+
+  \item \textbf{Unreduced column-by-column enumeration (\texttt{columns.cpp}):}
+  Without symmetry representatives or matrix reduction, we scanned all $45{,}325{,}712$ labeled $T_0$ entries across $8$ contiguous shards ($5{,}665{,}714$ each).
+  For each column $b \in \{0,1,2\}$, the remaining $12 - M_{0b}$ words are split across prefixes $1$ and $2$ in all ways totaling $12$ words for prefix $1$, enumerating exact compatible column sets and checking cross-column compatibility.
+  All $8$ shards returned $0$ extensions.
+
+  \item \textbf{Directed-graph closed $3$-walk verification (\texttt{row\_edges.cpp}, \texttt{row\_triangles.cpp}):}
+  Let $\tau : \Sg \to \Sg$ be the cyclic shift $x \mapsto (x+1) \bmod 3$.
+  Form the directed graph $D$ whose $45{,}325{,}712$ vertices are all labeled $12$-word length-$5$ codes, with a directed edge $A \to B$ whenever $\ed(0u, 1\tau(v)) \ge 3$ for all $u \in A$, $v \in B$.
+  If a balanced $36$-word code with prefix slices $(T_0, T_1, T_2)$ exists, then setting $A = T_0$, $B = \tau^{-1}(T_1)$, and $D' = \tau(T_2)$ yields a closed directed $3$-walk $A \to B \to D' \to A$ (proved in pure-kernel Lean in \texttt{formal/optimality/RowTriangles.lean}).
+  Enumerating all outgoing neighbors and verifying every edge independently via Lemma~\ref{lem:char} yielded exactly \textbf{$146{,}724{,}338$ directed edges}, and intersecting $N^+(B) \cap N^-(A)$ over every edge $A \to B$ yielded \textbf{$0$ closed $3$-walks} (while the same counter detected $3$ pointed closed $3$-walks on the $11$-word prefix slices of our $35$-word witness as a positive control).
+\end{enumerate}
+
+As an additional sanity check, fixing the $12$ words of \texttt{code35.txt} starting with $0$ and targeting size $35$ caused all four C++ entry points (\texttt{prefix}, \texttt{cells} with matrix, \texttt{cells} with total sum, and \texttt{columns}) to recover a verified $35$-word code.
+
+\section{Lean 4.14.0 Formalization and Trust Boundary}\label{sec:lean}
+
+The complete statement of Theorem~\ref{thm:main} and Corollary~\ref{cor:shortening} is formally verified in \texttt{formal/\allowbreak optimality/\allowbreak SixOptimum.lean} using Lean~4.14.0 (with standard library \texttt{Std} only, no Mathlib dependency).
+Symbols are modeled as \texttt{Fin 3}, words as \texttt{List (Fin 3)}, single edits as an inductive relation \texttt{OneEdit}, and $k$-step edit paths as \texttt{EditPath k u v} (\texttt{DistanceSize.lean}).
+Theorem \texttt{compatible\_iff\_\allowbreak distance\_at\_least\_three} establishes that disjoint single-edit balls correspond exactly to $\forall k < 3,\ \neg\,\mathrm{EditPath}\ k\ u\ v$.
+The top-level theorems are:
+\begin{itemize}
+  \item \texttt{six\_edit\_distance\_optimum}:\\
+    $(\exists C,\ \mathrm{DistanceCode}\ 6\ C \land |C|=35)$ and $(\forall C,\ \mathrm{DistanceCode}\ 6\ C \to |C| \le 35)$;
+  \item \texttt{seven\_edit\_upper}: $\forall C,\ \mathrm{Admissible}\ 7\ C \to |C| \le 105$;
+  \item \texttt{eight\_edit\_upper}: $\forall C,\ \mathrm{Admissible}\ 8\ C \to |C| \le 315$.
+\end{itemize}
+
+The upper bound in Lean mirrors the case split cleanly:
+\begin{itemize}
+  \item \textbf{Pure-kernel layer (zero \texttt{native\_decide}):} the $35$-word witness (\texttt{Code35.lean}), $E_3(4,3)\le 7$, $E_3(5,3)\le 15$, all $78$ size-$15$ and $5{,}628$ size-$14$ prefix classes ($45{,}900$ leaf certificates, establishing $E_3(6,3)\le 39$ purely in the kernel), per-cell bound $M_{ab}\le 6$, and the directed-graph reduction \texttt{balanced\_implies\_\allowbreak row\_triangle}.
+  \item \textbf{Large finite decision layer (\texttt{native\_decide}):} exact completeness, validity, and uniqueness of the $821{,}520$-entry length-$5$ size-$13$ catalog (\texttt{CatalogThirteenExact.lean}), completion bounds excluding $(13,13,10)$ and $(13,12,11)$ (\texttt{HighGlobal.lean}), coverage of all $406$ balanced count matrices by $80$ representatives (\texttt{AllMatrixCoverage.lean}), and formal soundness + exhaustive refutation of all $80$ representatives ($199{,}608$ root cell seeds; \texttt{FastBankSem.lean}, \texttt{AllMatrixBounds.lean}).
+\end{itemize}
+
+\paragraph{Explicit Trust Boundary.}
+Across all $6{,}665$ compiled modules (and all $10{,}197$ generated \texttt{.lean} files), there are \textbf{$0$ \texttt{sorry}}, \textbf{$0$ custom axioms}, and \textbf{$0$ \texttt{unsafe}/\texttt{extern}/\texttt{implemented\_by}} declarations.
+The lower-bound theorem \texttt{exists\_code35} depends only on \texttt{[propext, Quot.sound]}.
+The full optimality theorems \texttt{six\_edit\_distance\_optimum}, \texttt{seven\_edit\_upper}, and \texttt{eight\_edit\_upper} depend on \texttt{[propext, Classical.choice, Quot.sound, Lean.ofReduceBool]}, meaning that the large finite Boolean checks trust the Lean~4.14.0 native compiler (with an optional \texttt{-{}-interpreter} flag to avoid compiling the shared-library accelerator).
+In \texttt{SearchControls.lean}, Lean additionally verifies that both upper-bound decision procedures accept the known $35$-word witness (\texttt{both\_accept\_witness}).
+
+\section{Reproducibility and Provenance}
+
+All artifacts are publicly available at \url{https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean}.
+With Lean~4.14.0 (via \texttt{elan}), Python~$\ge 3.10$, and a C/C++17 compiler supporting \texttt{unsigned \_\_int128}, the verification commands are:
+\begin{quote}\footnotesize\ttfamily
+python3 research.py verify -{}-lean lean\\
+python3 formal/verify.py -{}-workers 6\\
+python3 formal/optimality/verify.py -{}-workers 8 -{}-work-dir /tmp/ternary-optimality\\
+python3 research.py upper -{}-method both -{}-workers 8 -{}-work-dir /tmp/ternary-replay\\
+python3 search/row\_graph.py -{}-workers 4 -{}-work-dir /tmp/ternary-row-graph
+\end{quote}
+In a clean-room replay on an Apple M5 Pro ($64\,\mathrm{GiB}$ RAM), the dual-route C++ exhaustive search completed in $99$ minutes with $4$ workers (running concurrently with Lean verification), and the full Lean optimality build occupied approximately $2.1\,\mathrm{GiB}$ of temporary space.
+
+\paragraph{AI-Assistance Provenance.}
+Problem selection, proof engineering, Lean~4 formalization, C++ verification code, and manuscript drafting were carried out with assistance from AI coding agents (OpenAI Codex and Antigravity), under human direction and independent verification.
+This technical note is shared as an open, fully reproducible formal and computational proof prior to formal peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Houghten2006}
+S.~K. Houghten, D.~Ashlock, and J.~Lenarz,
+``Construction of optimal edit metric codes,''
+\emph{Proc.\ IEEE Information Theory Workshop (ITW)}, 2006, pp.~259--263.
+\href{https://doi.org/10.1109/ITW2.2006.323799}{doi:10.1109/ITW2.2006.323799}.
+
+\bibitem{HoughtenTable}
+S.~K. Houghten,
+``A Table of Bounds on Optimal Fixed-Length Ternary Edit-Metric Codes,''
+Brock University, \url{https://www.cosc.brocku.ca/~shoughten/ternaryedit.html} (accessed Nov.~27, 2026).
+
+\bibitem{Yeung2026}
+A.~Yeung,
+``Coding Agents for Coding Theory,''
+\emph{NeurIPS 2026 MATH-AI Workshop}, \href{https://arxiv.org/abs/2609.39081}{arXiv:2609.39081}, 2026.
+
+\bibitem{YeungTable}
+A.~Yeung,
+``Bounds on Edit-Metric Codes,''
+\url{https://abrahamyeung.com/edit-codes/} (table updated Nov.~16, 2026; accessed Nov.~27, 2026).
+\end{thebibliography}
+
+\end{document}

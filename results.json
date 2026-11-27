@@ -1,0 +1,371 @@
+{
+  "checked_on": "2026-11-27",
+  "definition": {
+    "alphabet": "012",
+    "length": 6,
+    "minimum_unit_cost_Levenshtein_distance": 3
+  },
+  "witness": {
+    "size": 35,
+    "sha256": "cfffc78bd132140c7a58f431f7f82e5499f9dcb66f52d5c105df9ee590298b53",
+    "distance_histogram": {
+      "3": 270,
+      "4": 211,
+      "5": 89,
+      "6": 25
+    },
+    "solver": "OR-Tools CP-SAT 9.15.6755",
+    "fixed_cardinality": 35,
+    "random_seed": 23,
+    "workers": 3,
+    "symmetry_level": 0,
+    "first_search_wall_seconds": 37.194,
+    "hint_used": false,
+    "lean": "4.14.0",
+    "theorems": [
+      "TernaryEdit35.exists_code35",
+      "TernaryEdit35.three_edits_attained"
+    ],
+    "exists_code35_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "fresh_run_of_archived_finder_reproduced_same_bytes": true
+  },
+  "conflict_graph": {
+    "vertices": 729,
+    "edges": 33834,
+    "metis_sha256": "2e61ee20f379e39abc73238b0e4a2d5d517b2d9bf4cbc0b1fd0c69a7f1447abf"
+  },
+  "length5_catalogs": {
+    "identical_records_after_two_independent_generators_and_direct_sorted_comparison": {
+      "12": 45325712,
+      "13": 821520,
+      "14": 5628,
+      "15": 78,
+      "16": 0
+    },
+    "size12_binary_sha256": "50af307c647cacde85505cf395754da77d8c262f29eb2cc01059bb2b4af7994d"
+  },
+  "primary_replay": {
+    "labeled_profiles": 406,
+    "unbalanced-prefix-15": {
+      "checked": 78,
+      "decisions_nodes": 49818,
+      "extensions": 0
+    },
+    "unbalanced-prefix-14": {
+      "checked": 5628,
+      "decisions_nodes": 3582746,
+      "extensions": 0
+    },
+    "unbalanced-prefix-13": {
+      "checked": 821520,
+      "decisions_nodes": 794448453,
+      "extensions": 0
+    },
+    "balanced-cells": {
+      "read": 45325712,
+      "retained": 22833000,
+      "cases": 45265510,
+      "nodes": 1872181082,
+      "extensions": 0
+    }
+  },
+  "balanced_profile_representatives": 80,
+  "unbalanced_independent_by_largest_class": {
+    "15": [
+      {
+        "read": 78,
+        "retained": 78,
+        "cases": 78,
+        "nodes": 120429,
+        "extensions": 0,
+        "seconds": 0.028671
+      }
+    ],
+    "14": [
+      {
+        "read": 5628,
+        "retained": 5628,
+        "cases": 5628,
+        "nodes": 8255902,
+        "extensions": 0,
+        "seconds": 2.52088
+      }
+    ],
+    "13": [
+      {
+        "read": 410760,
+        "retained": 410760,
+        "cases": 410760,
+        "nodes": 949281088,
+        "extensions": 0,
+        "seconds": 385.879
+      },
+      {
+        "read": 410760,
+        "retained": 410760,
+        "cases": 410760,
+        "nodes": 635892550,
+        "extensions": 0,
+        "seconds": 265.15
+      }
+    ]
+  },
+  "balanced_shards": [
+    {
+      "begin_inclusive": 0,
+      "end_exclusive": 5665714,
+      "cells": {
+        "read": 5665714,
+        "retained": 3284820,
+        "cases": 5992288,
+        "nodes": 250695626,
+        "extensions": 0,
+        "seconds": 78.0973
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 993.916
+      }
+    },
+    {
+      "begin_inclusive": 5665714,
+      "end_exclusive": 11331428,
+      "cells": {
+        "read": 5665714,
+        "retained": 2596015,
+        "cases": 5539909,
+        "nodes": 209156718,
+        "extensions": 0,
+        "seconds": 68.2817
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 1043.28
+      }
+    },
+    {
+      "begin_inclusive": 11331428,
+      "end_exclusive": 16997142,
+      "cells": {
+        "read": 5665714,
+        "retained": 3203091,
+        "cases": 6171385,
+        "nodes": 288220590,
+        "extensions": 0,
+        "seconds": 89.7777
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 1098.02
+      }
+    },
+    {
+      "begin_inclusive": 16997142,
+      "end_exclusive": 22662856,
+      "cells": {
+        "read": 5665714,
+        "retained": 2353983,
+        "cases": 5222576,
+        "nodes": 240250543,
+        "extensions": 0,
+        "seconds": 80.768
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 1316.25
+      }
+    },
+    {
+      "begin_inclusive": 22662856,
+      "end_exclusive": 28328570,
+      "cells": {
+        "read": 5665714,
+        "retained": 2840125,
+        "cases": 5559625,
+        "nodes": 297556868,
+        "extensions": 0,
+        "seconds": 93.5237
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 1369.56
+      }
+    },
+    {
+      "begin_inclusive": 28328570,
+      "end_exclusive": 33994284,
+      "cells": {
+        "read": 5665714,
+        "retained": 2775437,
+        "cases": 5461302,
+        "nodes": 208408302,
+        "extensions": 0,
+        "seconds": 64.0158
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 1205.42
+      }
+    },
+    {
+      "begin_inclusive": 33994284,
+      "end_exclusive": 39659998,
+      "cells": {
+        "read": 5665714,
+        "retained": 2863515,
+        "cases": 5607845,
+        "nodes": 194418086,
+        "extensions": 0,
+        "seconds": 57.9429
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 939.209
+      }
+    },
+    {
+      "begin_inclusive": 39659998,
+      "end_exclusive": 45325712,
+      "cells": {
+        "read": 5665714,
+        "retained": 2916014,
+        "cases": 5710580,
+        "nodes": 183474349,
+        "extensions": 0,
+        "seconds": 53.7519
+      },
+      "columns": {
+        "checked": 5665714,
+        "extensions": 0,
+        "seconds": 816.04
+      }
+    }
+  ],
+  "balanced_independent_total_checked": 45325712,
+  "balanced_independent_total_extensions": 0,
+  "known_35_positive_controls": [
+    "two_prefix_classes",
+    "endpoint_cells_prescribed_counts",
+    "endpoint_cells_free_counts",
+    "endpoint_columns"
+  ],
+  "status": {
+    "unrestricted_size_36": "impossible by complete Lean proof and exhaustive searches",
+    "maximum_size": 35,
+    "lower_bound_verified_in_Lean": true,
+    "upper_bound_verified_in_Lean": true,
+    "upper_bound_uses_Lean_native_decide": true
+  },
+  "kernel_partial_upper": {
+    "lean": "4.14.0",
+    "maximum_formally_verified_for_all_six_letter_codes_at_most": 39,
+    "length_four_at_most": 7,
+    "length_five_at_most": 15,
+    "leading_class_at_least_fifteen_implies_at_most": 35,
+    "size_fifteen_five_letter_catalog": 78,
+    "witness_twelve_pinned_optimum": 35,
+    "end_symbol_limit_in_any_leading_class_of_size_at_least_twelve": 6,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "leading_class_at_least_fourteen_implies_at_most": 35,
+    "size_fourteen_five_letter_catalog": 5628,
+    "fourteen_seed_certificate": {
+      "integer_cover_leaves": 45900,
+      "clique_weight_terms": 4024182
+    },
+    "same_leading_class_two_distinct_endings_at_least_six_each_implies_at_most": 35,
+    "four_in_every_endpoint_cell_with_pinned_words_is_impossible": [
+      "000000",
+      "002220",
+      "011020",
+      "022100"
+    ],
+    "additional_generated_lean_modules_reproduced_byte_for_byte": 4283,
+    "cases_using_compiled_decision_in_full_proof": [
+      12,
+      13
+    ]
+  },
+  "formal_optimum": {
+    "toolchain": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
+    "theorems": [
+      "TernaryEdit35.six_ternary_edit_optimum",
+      "TernaryEdit35.six_edit_distance_optimum",
+      "TernaryEdit35.seven_edit_upper",
+      "TernaryEdit35.eight_edit_upper"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound",
+      "propext"
+    ],
+    "lower_bound_uses_native_decide": false,
+    "kernel_only_fourteen_seed_proof": true,
+    "size_13_leading_classes": 821520,
+    "size_13_records_valid_and_unique_in_Lean": true,
+    "direct_completion_bounds_per_size_13_class": 2,
+    "balanced_leading_sizes": [
+      12,
+      12,
+      12
+    ],
+    "balanced_labeled_matrices": 406,
+    "balanced_representatives": 80,
+    "four_symbol_subsets_by_size": [
+      1,
+      81,
+      1725,
+      11077,
+      19356,
+      8100,
+      918,
+      48
+    ],
+    "root_cell_subsets_checked_over_all_representatives": 199608,
+    "grid_anchor_range_modules": 1607,
+    "size_13_range_modules": 402,
+    "proof_and_control_module_dependency_count": 6665,
+    "all_transitive_sources_regenerated_and_identical": 6665,
+    "final_theorem_rechecked_in_isolated_directory_with_verified_cached_imports": true,
+    "additional_Lean_inputs_regenerated_and_identical": 2456,
+    "compressed_finite_module_sources_sha256": "a30ce71314f83df3312856273b9074ea7eeb1ca6c224c133e349fe5af9b393d3",
+    "known_35_accepted_by_grid_and_twin_checkers": true,
+    "length_7_upper": 105,
+    "length_8_upper": 315
+  },
+  "balanced_row_graph": {
+    "vertices": 45325712,
+    "directed_edges": 146724338,
+    "positive_outdegree": 19575575,
+    "max_outdegree": 2244,
+    "closed_walks_length_three": 0,
+    "positive_33_word_closed_walks": 3,
+    "catalog_sha256": "50af307c647cacde85505cf395754da77d8c262f29eb2cc01059bb2b4af7994d"
+  },
+  "fresh_complete_replay": {
+    "workers": 4,
+    "wall_seconds": 5940.296,
+    "processor": "Apple M5 Pro",
+    "logical_cpus": 18,
+    "physical_memory_GiB": 64,
+    "Lean_also_running": true,
+    "labeled_balanced_rows": 45325712,
+    "balanced_cell_nodes": 1872181082,
+    "extensions": 0,
+    "summary_sha256": "d57e97c4faf6ab4af7367f5ed52c403c70e1281e0f0c470953a840daa96e06c1"
+  }
+}

@@ -1,0 +1,20 @@
+Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+
+'TernaryEdit35.six_ternary_edit_optimum' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'TernaryEdit35.six_edit_distance_optimum' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'TernaryEdit35.seven_edit_upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'TernaryEdit35.eight_edit_upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+
+'TernaryEdit35.code_parameters' depends on axioms: [propext]
+'TernaryEdit35.code_pair_check' depends on axioms: [propext]
+'TernaryEdit35.exists_code35' depends on axioms: [propext, Quot.sound]
+'TernaryEdit35.three_edits_attained' depends on axioms: [propext]
+'TernaryEdit35.separated_tails' does not depend on any axioms
+'TernaryEdit35.reverse_separation' depends on axioms: [propext]
+
+'TernaryEdit35.Fast.exact_thirteen_lookup' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'TernaryEdit35.Fast.each_stored_thirteen' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+
+'TernaryEdit35.balanced_implies_row_triangle' depends on axioms: [propext, Quot.sound]
+
+'TernaryEdit35.Fast.both_accept_witness' depends on axioms: [propext, Lean.ofReduceBool]

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Exact Size of Optimal Length-6 Ternary Single-Edit-Correcting Codes: E_3(6,3) = 35"
+message: "If you use this formal proof, verified codebook, or search artifact in your research, please cite it as below."
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yifan
+    alias: XiaTiaoQAQ
+repository-code: "https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean"
+url: "https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean"
+license: MIT
+date-released: "2026-11-27"
+keywords:
+  - coding theory
+  - edit-metric codes
+  - Levenshtein distance
+  - ternary codes
+  - Lean 4
+  - formal verification
+  - computer-assisted proof

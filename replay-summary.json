@@ -1,0 +1,65 @@
+{
+  "distance_histogram_35": {
+    "3": 270,
+    "4": 211,
+    "5": 89,
+    "6": 25
+  },
+  "suffix_counts": {
+    "12": 45325712,
+    "13": 821520,
+    "14": 5628,
+    "15": 78,
+    "16": 0
+  },
+  "code35_sha256": "cfffc78bd132140c7a58f431f7f82e5499f9dcb66f52d5c105df9ee590298b53",
+  "graph_sha256": "2e61ee20f379e39abc73238b0e4a2d5d517b2d9bf4cbc0b1fd0c69a7f1447abf",
+  "labeled_profiles": 406,
+  "unbalanced-prefix-15": {
+    "checked": 78,
+    "decisions_nodes": 49818,
+    "extensions": 0
+  },
+  "unbalanced-cells-15": {
+    "read": 78,
+    "retained": 78,
+    "cases": 78,
+    "nodes": 120429,
+    "extensions": 0
+  },
+  "unbalanced-prefix-14": {
+    "checked": 5628,
+    "decisions_nodes": 3582746,
+    "extensions": 0
+  },
+  "unbalanced-cells-14": {
+    "read": 5628,
+    "retained": 5628,
+    "cases": 5628,
+    "nodes": 8255902,
+    "extensions": 0
+  },
+  "unbalanced-prefix-13": {
+    "checked": 821520,
+    "decisions_nodes": 794448453,
+    "extensions": 0
+  },
+  "unbalanced-cells-13": {
+    "read": 821520,
+    "retained": 821520,
+    "cases": 821520,
+    "nodes": 1585173638,
+    "extensions": 0
+  },
+  "balanced-cells": {
+    "read": 45325712,
+    "retained": 22833000,
+    "cases": 45265510,
+    "nodes": 1872181082,
+    "extensions": 0
+  },
+  "balanced-columns": {
+    "checked": 45325712,
+    "extensions": 0
+  }
+}
