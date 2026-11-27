@@ -1,5 +1,6 @@
 # 长度 6 的三元单编辑纠错码精确值：$E_3(6,3) = 35$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24592314.svg)](https://doi.org/10.5281/zenodo.24592314)
 [![Lean 4.14.0](https://img.shields.io/badge/Lean-4.14.0-blue.svg)](lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Verify CI](https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean/actions/workflows/verify.yml/badge.svg)](https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean/actions/workflows/verify.yml)
@@ -8,6 +9,7 @@
 
 **作者：** 王逸凡（GitHub：[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ)）  
 **日期：** 2026 年 11 月 27 日  
+**Zenodo 永久存档：** [10.5281/zenodo.24592315](https://doi.org/10.5281/zenodo.24592315)（`v1.0.0`） · [10.5281/zenodo.24592314](https://doi.org/10.5281/zenodo.24592314)（所有版本）  
 **研究论文：** [中文版 PDF](paper/ternary-edit-6-zh.pdf)（[LaTeX 源稿](paper/ternary-edit-6-zh.tex)） · [英文版 PDF](paper/ternary-edit-6-en.pdf)（[LaTeX 源稿](paper/ternary-edit-6-en.tex)）
 
 ---

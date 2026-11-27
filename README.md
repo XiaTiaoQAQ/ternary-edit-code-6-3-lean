@@ -1,5 +1,6 @@
 # Exact Size of Optimal Length-6 Ternary Single-Edit-Correcting Codes: $E_3(6,3) = 35$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24592314.svg)](https://doi.org/10.5281/zenodo.24592314)
 [![Lean 4.14.0](https://img.shields.io/badge/Lean-4.14.0-blue.svg)](lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Verify CI](https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean/actions/workflows/verify.yml/badge.svg)](https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean/actions/workflows/verify.yml)
@@ -8,6 +9,7 @@
 
 **Author:** Yifan Wang ([`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ))  
 **Date:** November 27, 2026  
+**Zenodo Archive:** [10.5281/zenodo.24592315](https://doi.org/10.5281/zenodo.24592315) (`v1.0.0`) · [10.5281/zenodo.24592314](https://doi.org/10.5281/zenodo.24592314) (all versions)  
 **Papers:** [English Manuscript (PDF)](paper/ternary-edit-6-en.pdf) ([LaTeX](paper/ternary-edit-6-en.tex)) · [Chinese Manuscript (PDF)](paper/ternary-edit-6-zh.pdf) ([LaTeX](paper/ternary-edit-6-zh.tex))
 
 ---
@@ -158,12 +160,14 @@ uv run --with matplotlib --with numpy python3 scripts/generate_figures.py
 This work was directed and audited by Yifan Wang (`XiaTiaoQAQ`), with proof engineering, Lean 4 formalization, C++ verification code, and manuscript preparation assisted by AI coding agents (OpenAI Codex and Antigravity). It is published openly as a reproducible formal and computational proof prior to formal peer review.
 
 ```bibtex
-@misc{wang2026ternaryedit63,
+@software{wang2026ternaryedit63,
   author       = {Yifan Wang},
   title        = {Exact Size of Optimal Length-6 Ternary Single-Edit-Correcting Codes: $E_3(6,3) = 35$},
   year         = {2026},
   month        = nov,
-  howpublished = {\url{https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean}},
-  note         = {Lean 4.14.0 formalization and multi-route computational proof}
+  version      = {v1.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24592315},
+  url          = {https://doi.org/10.5281/zenodo.24592315}
 }
 ```

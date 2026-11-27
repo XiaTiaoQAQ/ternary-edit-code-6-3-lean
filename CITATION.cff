@@ -7,7 +7,16 @@ authors:
     given-names: Yifan
     alias: XiaTiaoQAQ
 repository-code: "https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean"
-url: "https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean"
+url: "https://doi.org/10.5281/zenodo.24592315"
+doi: "10.5281/zenodo.24592315"
+version: "v1.0.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24592315"
+    description: "Zenodo archival release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24592314"
+    description: "Zenodo concept DOI (all versions)"
 license: MIT
 date-released: "2026-11-27"
 keywords:
