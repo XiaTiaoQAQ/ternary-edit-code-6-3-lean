@@ -1,0 +1,23 @@
+{
+  "title": "Exact Size of Optimal Length-6 Ternary Single-Edit-Correcting Codes: E_3(6,3) = 35",
+  "description": "<p>Unrestricted formal and multi-route computational proof that the maximum cardinality of a fixed-length ternary code of length 6 with minimum unit-cost Levenshtein (edit) distance 3 is exactly <strong>E<sub>3</sub>(6,3) = 35</strong>, resolving the open 35–36 interval in Houghten's and Yeung's benchmark tables and tightening the upper bounds at lengths 7 and 8 to <strong>E<sub>3</sub>(7,3) &le; 105</strong> and <strong>E<sub>3</sub>(8,3) &le; 315</strong>.</p><p>Includes:</p><ul><li>Pure-kernel Lean 4.14.0 certificate for an explicit unrestricted 35-word code (<code>Code35.lean</code>, zero <code>native_decide</code>).</li><li>Complete Lean 4.14.0 optimality formalization (<code>formal/optimality/SixOptimum.lean</code>, 6,665 verified modules, 0 <code>sorry</code>, 0 custom axioms; large finite checks via <code>native_decide</code> / <code>Lean.ofReduceBool</code>).</li><li>Three independent C++17 upper-bound verifiers (count-matrix cell search, unreduced column enumeration, and a 146,724,338-edge directed-graph closed 3-walk check).</li><li>English and Chinese manuscripts (LaTeX + PDF) with reproducible publication-grade figures.</li></ul><p>Repository: <a href=\"https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean\">https://github.com/XiaTiaoQAQ/ternary-edit-code-6-3-lean</a></p>",
+  "creators": [
+    {
+      "name": "Wang, Yifan"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "coding theory",
+    "edit-metric codes",
+    "Levenshtein distance",
+    "ternary codes",
+    "Lean 4",
+    "formal verification",
+    "computer-assisted proof",
+    "combinatorics"
+  ],
+  "notes": "Proof engineering, Lean 4 formalization, C++ verification code, and manuscript preparation were carried out with assistance from AI coding agents (OpenAI Codex and Antigravity) under human direction and independent verification."
+}
