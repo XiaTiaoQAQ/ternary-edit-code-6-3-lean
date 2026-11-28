@@ -7,7 +7,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Author:** Yifan Wang ([`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · `wangyifan@404.fan`)  
+**Author:** YiFan Wang ([`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · `wangyifan@404.fan`)  
 **Date:** November 27, 2026  
 **Zenodo Archive:** [10.5281/zenodo.24592315](https://doi.org/10.5281/zenodo.24592315) (`v1.0.0`) · [10.5281/zenodo.24592314](https://doi.org/10.5281/zenodo.24592314) (all versions)  
 **Papers:** [English Manuscript (PDF)](paper/ternary-edit-6-en.pdf) ([LaTeX](paper/ternary-edit-6-en.tex)) · [Chinese Manuscript (PDF)](paper/ternary-edit-6-zh.pdf) ([LaTeX](paper/ternary-edit-6-zh.tex))
@@ -161,7 +161,7 @@ AI tools were used to assist with exploration and verification.
 
 ```bibtex
 @software{wang2026ternaryedit63,
-  author       = {Yifan Wang},
+  author       = {YiFan Wang},
   title        = {Exact Size of Optimal Length-6 Ternary Single-Edit-Correcting Codes: $E_3(6,3) = 35$},
   year         = {2026},
   month        = nov,
