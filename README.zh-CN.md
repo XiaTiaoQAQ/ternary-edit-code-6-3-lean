@@ -7,7 +7,7 @@
 
 [English](README.md) | **简体中文**
 
-**作者：** 王逸凡（GitHub：[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ)）  
+**作者：** 王逸凡（GitHub：[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · 邮箱：`wangyifan@404.fan`）  
 **日期：** 2026 年 11 月 27 日  
 **Zenodo 永久存档：** [10.5281/zenodo.24592315](https://doi.org/10.5281/zenodo.24592315)（`v1.0.0`） · [10.5281/zenodo.24592314](https://doi.org/10.5281/zenodo.24592314)（所有版本）  
 **研究论文：** [中文版 PDF](paper/ternary-edit-6-zh.pdf)（[LaTeX 源稿](paper/ternary-edit-6-zh.tex)） · [英文版 PDF](paper/ternary-edit-6-en.pdf)（[LaTeX 源稿](paper/ternary-edit-6-en.tex)）
@@ -98,6 +98,6 @@ uv run --with matplotlib --with numpy python3 scripts/generate_figures.py
 
 ---
 
-## 致谢与 AI 辅助声明
+## 致谢
 
-本研究由王逸凡（`XiaTiaoQAQ`）主导并独立审校，过程中的选题筛选、Lean 4 形式化实现、C++ 独立复核与论文排版借助了 AI 编程助手（OpenAI Codex 与 Antigravity）。本仓库作为可完整复现的形式化与计算证明公开，尚未经同行评审。
+本研究使用了 AI 工具辅助探索与验证。

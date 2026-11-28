@@ -7,7 +7,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Author:** Yifan Wang ([`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ))  
+**Author:** Yifan Wang ([`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · `wangyifan@404.fan`)  
 **Date:** November 27, 2026  
 **Zenodo Archive:** [10.5281/zenodo.24592315](https://doi.org/10.5281/zenodo.24592315) (`v1.0.0`) · [10.5281/zenodo.24592314](https://doi.org/10.5281/zenodo.24592314) (all versions)  
 **Papers:** [English Manuscript (PDF)](paper/ternary-edit-6-en.pdf) ([LaTeX](paper/ternary-edit-6-en.tex)) · [Chinese Manuscript (PDF)](paper/ternary-edit-6-zh.pdf) ([LaTeX](paper/ternary-edit-6-zh.tex))
@@ -155,9 +155,9 @@ uv run --with matplotlib --with numpy python3 scripts/generate_figures.py
 
 ---
 
-## Provenance & Citation
+## Acknowledgments & Citation
 
-This work was directed and audited by Yifan Wang (`XiaTiaoQAQ`), with proof engineering, Lean 4 formalization, C++ verification code, and manuscript preparation assisted by AI coding agents (OpenAI Codex and Antigravity). It is published openly as a reproducible formal and computational proof prior to formal peer review.
+AI tools were used to assist with exploration and verification.
 
 ```bibtex
 @software{wang2026ternaryedit63,
